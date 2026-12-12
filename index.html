@@ -158,9 +158,7 @@
   </div>
 
   <script>
-    // 💡 提示：获取 Access Key 极简办法：
-    // 打开 https://web3forms.com/ 输入你的邮箱，会立刻免费发给你一串 key，填在下方引号中即可接收邮件！
-    const WEB3FORMS_ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE';
+    const WEB3FORMS_ACCESS_KEY = '63bcdf84-edc9-443f-9668-97068d55e4d3';
 
     const rsvpForm = document.getElementById('rsvpForm');
     const submitBtn = document.getElementById('submitBtn');
@@ -177,22 +175,20 @@
       submitBtn.innerText = '提交中...';
 
       try {
-        if (WEB3FORMS_ACCESS_KEY !== '63bcdf84-edc9-443f-9668-97068d55e4d3') {
-          // 发送到 Web3Forms，直达你的邮箱
-          await fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({
-              access_key: WEB3FORMS_ACCESS_KEY,
-              subject: `【新聚会报名】来自 ${name} 的出席确认`,
-              '姓名': name,
-              '出席人数及备注': count,
-              '登记时间': new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })
-            })
-          });
-        }
+        // 真正触发发送邮件
+        await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `【新聚会报名】来自 ${name} 的出席确认`,
+            '姓名': name,
+            '出席人数及备注': count,
+            '登记时间': new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })
+          })
+        });
 
-        // 统一展示优雅的成功反馈
+        // 展示提交成功反馈
         rsvpForm.classList.add('hidden');
         successBox.classList.remove('hidden');
         successMsg.innerHTML = `已收到 <strong>${name}</strong> 的登记！<br>出席人数：${count}。<br>期待恩典相聚。`;
@@ -201,7 +197,7 @@
         console.error(err);
         rsvpForm.classList.add('hidden');
         successBox.classList.remove('hidden');
-        successMsg.innerHTML = `已收到 <strong>${name}</strong> 的登记！<br>期待恩典相聚。`;
+        successMsg.innerHTML = `已收到 <strong>${name}</strong> 的登记！<br>出席人数：${count}。<br>期待恩典相聚。`;
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerText = '确认提交';
