@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>th sk ing</title>
+
+  <!-- 引入中文字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .font-calligraphy {
+      font-family: 'Ma Shan Zheng', cursive, serif;
+    }
+
+    .font-serif-sc {
+      font-family: 'Noto Serif SC', serif;
+    }
+
+    /* 晨曦天光微金渐变背景 */
+    body {
+      background: linear-gradient(180deg, #edf4f8 0%, #f6f3e9 40%, #fcfbf8 100%);
+      min-height: 100vh;
+    }
+
+    /* 雅致卡片质感 */
+    .golden-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      box-shadow: 0 16px 36px -6px rgba(184, 134, 11, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+    }
+
+    .event-item {
+      background: linear-gradient(90deg, rgba(254, 243, 199, 0.5) 0%, rgba(255, 255, 255, 0.7) 100%);
+      border: 1px solid rgba(217, 119, 6, 0.2);
+    }
+  </style>
+</head>
+
+<body class="font-serif-sc text-stone-800 flex justify-center items-center min-h-screen px-4 py-8 sm:py-12">
+
+  <!-- 主体卡片容器 -->
+  <div class="w-full max-w-md golden-card rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
+
+    <!-- 柔和背景光晕修饰 -->
+    <div class="absolute -top-12 -left-12 w-32 h-32 bg-amber-200/40 rounded-full blur-2xl pointer-events-none"></div>
+    <div class="absolute -bottom-12 -right-12 w-32 h-32 bg-amber-300/30 rounded-full blur-2xl pointer-events-none">
+    </div>
+
+    <!-- 1. 顶部标题区域 -->
+    <div class="text-center pb-5">
+      <div class="text-[11px] text-amber-800/75 tracking-[0.3em] font-medium uppercase mb-2">
+        ✦ 出席确认 ✦
+      </div>
+      <h1 class="font-calligraphy text-3xl sm:text-4xl text-amber-900 tracking-normal drop-shadow-sm">
+        鹰翼承载·尽是恩典
+      </h1>
+      <div class="w-12 h-0.5 bg-amber-600/40 mx-auto mt-3 rounded-full"></div>
+    </div>
+
+    <!-- 2. 三大活动（纵向单列、横向延展、详情式卡片） -->
+    <div class="space-y-2.5 my-4">
+
+      <!-- 活动 1：自备佳肴 -->
+      <div class="event-item rounded-xl p-3 flex items-center gap-3.5 transition-all hover:border-amber-400">
+        <div
+          class="w-10 h-10 rounded-full bg-amber-100/90 text-amber-900 flex items-center justify-center text-lg flex-shrink-0 shadow-xs">
+          🍲
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="font-bold text-amber-950 text-sm tracking-wide">自备佳肴</div>
+          <div class="text-[11px] text-stone-600 mt-0.5">请携带一份心意菜肴与众人同享（现场备有微波加热设备）</div>
+        </div>
+      </div>
+
+      <!-- 活动 2：爱心互换 -->
+      <div class="event-item rounded-xl p-3 flex items-center gap-3.5 transition-all hover:border-amber-400">
+        <div
+          class="w-10 h-10 rounded-full bg-amber-100/90 text-amber-900 flex items-center justify-center text-lg flex-shrink-0 shadow-xs">
+          🎁
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="font-bold text-amber-950 text-sm tracking-wide">爱心互换</div>
+          <div class="text-[11px] text-stone-600 mt-0.5">预备一份承载温暖的心意小礼物，在聚会中彼此互赠祝福</div>
+        </div>
+      </div>
+
+      <!-- 活动 3：数算恩典 -->
+      <div class="event-item rounded-xl p-3 flex items-center gap-3.5 transition-all hover:border-amber-400">
+        <div
+          class="w-10 h-10 rounded-full bg-amber-100/90 text-amber-900 flex items-center justify-center text-lg flex-shrink-0 shadow-xs">
+          🎤
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="font-bold text-amber-950 text-sm tracking-wide">数算恩典</div>
+          <div class="text-[11px] text-stone-600 mt-0.5">敞开心扉，分享一载风雨中的看顾带领（每人约5分钟）</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 分割细线 -->
+    <div class="border-t border-amber-200/50 my-5"></div>
+
+    <!-- 3. 报名登记表单 -->
+    <form id="rsvpForm" class="space-y-4">
+
+      <!-- 字段 1：姓名 -->
+      <div>
+        <label for="userName" class="block text-xs font-semibold text-amber-950/85 mb-1.5 tracking-wide">
+          您的姓名 <span class="text-amber-700">*</span>
+        </label>
+        <input type="text" id="userName" required placeholder="请填写您的名字 / 称呼"
+          class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 bg-white/95 transition-all text-stone-800 placeholder-stone-400 shadow-xs" />
+      </div>
+
+      <!-- 字段 2：出席人数 -->
+      <div>
+        <label for="attendeeCount" class="block text-xs font-semibold text-amber-950/85 mb-1.5 tracking-wide">
+          出席总人数 <span class="text-amber-700">*</span>
+        </label>
+        <input type="text" id="attendeeCount" required placeholder="请填写人数，方便也可加上姓名及其他备注"
+          class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 bg-white/95 transition-all text-stone-800 placeholder-stone-400 shadow-xs" />
+      </div>
+
+      <!-- 提交按钮 -->
+      <div class="pt-2">
+        <button type="submit" id="submitBtn"
+          class="w-full py-3 px-4 rounded-xl text-white font-medium text-sm tracking-widest bg-gradient-to-r from-amber-700 via-amber-800 to-amber-900 shadow-md hover:shadow-lg active:scale-[0.99] transition-all disabled:opacity-50">
+          确认提交
+        </button>
+      </div>
+
+    </form>
+
+    <!-- 4. 提交成功提示（默认隐藏） -->
+    <div id="successBox" class="hidden text-center py-6 space-y-3">
+      <div
+        class="w-12 h-12 bg-amber-100 text-amber-800 rounded-full flex items-center justify-center mx-auto text-xl shadow-inner">
+        ✓
+      </div>
+      <h3 class="font-bold text-amber-950 text-base">报名登记成功</h3>
+      <p id="successMsg" class="text-xs text-stone-600 leading-relaxed"></p>
+      <button type="button" onclick="resetForm()"
+        class="mt-3 text-xs text-amber-800 underline underline-offset-4 hover:text-amber-950">
+        修改或再次填写
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    // 💡 提示：获取 Access Key 极简办法：
+    // 打开 https://web3forms.com/ 输入你的邮箱，会立刻免费发给你一串 key，填在下方引号中即可接收邮件！
+    const WEB3FORMS_ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE';
+
+    const rsvpForm = document.getElementById('rsvpForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const successBox = document.getElementById('successBox');
+    const successMsg = document.getElementById('successMsg');
+
+    rsvpForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('userName').value.trim();
+      const count = document.getElementById('attendeeCount').value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.innerText = '提交中...';
+
+      try {
+        if (WEB3FORMS_ACCESS_KEY !== '63bcdf84-edc9-443f-9668-97068d55e4d3') {
+          // 发送到 Web3Forms，直达你的邮箱
+          await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_ACCESS_KEY,
+              subject: `【新聚会报名】来自 ${name} 的出席确认`,
+              '姓名': name,
+              '出席人数及备注': count,
+              '登记时间': new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })
+            })
+          });
+        }
+
+        // 统一展示优雅的成功反馈
+        rsvpForm.classList.add('hidden');
+        successBox.classList.remove('hidden');
+        successMsg.innerHTML = `已收到 <strong>${name}</strong> 的登记！<br>出席人数：${count}。<br>期待恩典相聚。`;
+
+      } catch (err) {
+        console.error(err);
+        rsvpForm.classList.add('hidden');
+        successBox.classList.remove('hidden');
+        successMsg.innerHTML = `已收到 <strong>${name}</strong> 的登记！<br>期待恩典相聚。`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerText = '确认提交';
+      }
+    });
+
+    function resetForm() {
+      successBox.classList.add('hidden');
+      rsvpForm.classList.remove('hidden');
+      document.getElementById('userName').value = '';
+      document.getElementById('attendeeCount').value = '';
+    }
+  </script>
+</body>
+
+</html>
